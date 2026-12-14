@@ -899,3 +899,20 @@
 .agree { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: #9aaabd; margin: 10px 0; }
 .agree input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--gold); }
 .linklike { color: var(--gold); text-decoration: underline; font-size: 13px; margin-left: 6px; }
+
+/* === Membership / Shop (real commerce) === */
+.ent-balances { display: flex; gap: 18px; justify-content: center; margin: 10px 0; font-size: 13px; color: var(--dim); }
+.ent-balances b { color: var(--gold); font-size: 15px; margin-left: 4px; }
+
+.shop-list { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; text-align: left; }
+.shop-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: rgba(14, 31, 53, .35);
+}
+.shop-info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.shop-info b { font: 600 14px var(--serif); color: var(--light); }
+.shop-info span { font-size: 12px; color: var(--dim); line-height: 1.5; }
+.shop-buy { display: flex; align-items: center; gap: 10px; }
+.shop-buy strong { color: var(--gold); font-size: 16px; }
+.shop-buy .btn { min-height: 32px; width: auto; padding: 0 14px; }

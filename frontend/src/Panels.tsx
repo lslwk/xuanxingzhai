@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowRight, BookOpen, Check, ChevronLeft, ChevronRight, Crown, Printer, ScrollText, Trash2, X } from 'lucide-react'
+import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, Crown, Printer, ScrollText, Trash2, X } from 'lucide-react'
 import { cast, changes, forecast, hours, interpret, palaceName, starNames, stars, type Birth, type Chart } from './reading'
-import { $ } from './api'
+import { $, isLoggedIn } from './api'
 
 // 紫微生辰同步到后端档案，使八字/占星共用同一档案库
 async function syncToBackend(b: Birth) {
@@ -152,15 +152,71 @@ export function Details({chart, index, visit}: ChartProps & {index: number}) {
   </>
 }
 
-export function Membership({active, trial, report}: {active: boolean, trial: (v:boolean) => void, report: () => void}) {
+export function Membership({onStatus, report, onAuth}: {onStatus: (active: boolean) => void, report: () => void, onAuth: () => void}) {
+  const [info, setInfo] = useState<any>(null)
+  const [products, setProducts] = useState<any[]>([])
+  const [busy, setBusy] = useState('')
+  const [msg, setMsg] = useState('')
+
+  const load = async () => {
+    try {
+      const prods: any[] = await $.get('/commerce/products')
+      setProducts(prods)
+      if (isLoggedIn()) {
+        const m: any = await $.get('/commerce/membership')
+        setInfo(m)
+        onStatus(Boolean(m && m.tier && m.tier !== 'free'))
+      } else { setInfo(null); onStatus(false) }
+    } catch { /* 忽略 */ }
+  }
+  useEffect(() => { load() }, [])
+
+  const buy = async (p: any) => {
+    if (!isLoggedIn()) { onAuth(); return }
+    setBusy(p.code); setMsg('')
+    try {
+      const order: any = await $.post('/commerce/orders', { product_code: p.code, idempotency_key: `buy-${p.code}-${Date.now()}` })
+      const pay: any = await $.post('/commerce/payments', { order_id: order.id })
+      await $.post('/commerce/payments/mock/callback', { payment_no: pay.payment_no, status: 'succeeded' })
+      setMsg(`「${p.name}」开通成功`)
+      await load()
+    } catch (e: any) { setMsg(e?.message || '购买失败') }
+    finally { setBusy('') }
+  }
+
+  const mem = info
+  const active = Boolean(info && info.tier && info.tier !== 'free')
+  const ent = info?.entitlements || []
+  const bal = (t: string) => ent.filter((e: any) => e.type === t).reduce((s: number, e: any) => s + (e.change_type === 'grant' || e.change_type === 'refund' ? e.amount : e.change_type === 'consume' ? -e.amount : 0), 0)
+
   return <div className="membership">
     <Crown size={38} strokeWidth={1.2}/>
-    <h3>玄星斋 · 典藏会员</h3>
-    <p>{active ? '本次体验已开启' : <>月度方案　<strong>¥29</strong> / 月</>}</p>
-    {['十二宫完整命书与星曜批注', '三方四正合参、生年四化解读', '命书打印与 PDF 留存'].map(s => <div key={s}><Check size={16}/>{s}</div>)}
-    <p className="muted">演示模式 · 价格仅供展示，体验无需支付，不会自动续费。刷新页面后体验结束。</p>
-    <button className="btn solid" onClick={() => {trial(true); report()}}><BookOpen size={18}/>{active ? '阅读完整命书' : '免费体验完整命书'}</button>
-    {active && <button className="end" onClick={() => trial(false)}>结束体验</button>}
+    <h3>玄星斋 · 会员与权益</h3>
+    {isLoggedIn() ? (
+      active
+        ? <p>当前会员：<strong>{mem.tier === 'exclusive' ? '尊享' : '高级'}</strong>{mem.expires_at ? ` · 至 ${String(mem.expires_at).slice(0, 10)}` : ' · 长期'}</p>
+        : <p>当前为免费用户。开通会员后报告与 AI 对话不限次。</p>
+    ) : <p>登录后可查看权益与开通会员。</p>}
+    {isLoggedIn() && <div className="ent-balances">
+      <span>报告权益 <b>{active ? '不限' : bal('report_unlock')}</b></span>
+      <span>AI 次数 <b>{active ? '不限' : bal('ai_credits')}</b></span>
+    </div>}
+    <div className="shop-list">
+      {products.map(p => (
+        <div key={p.code} className="shop-item">
+          <div className="shop-info"><b>{p.name}</b><span>{p.description}</span></div>
+          <div className="shop-buy">
+            <strong>¥{p.prices?.[0]?.amount_cny ?? ''}</strong>
+            <button className="btn outline" disabled={busy === p.code} onClick={() => buy(p)}>{busy === p.code ? '开通中…' : '购买'}</button>
+          </div>
+        </div>
+      ))}
+    </div>
+    {msg && <p className="muted">{msg}</p>}
+    <p className="muted">当前为测试支付通道（mock），不产生真实扣款。权益以服务端支付回调为准。</p>
+    <button className="btn solid" onClick={() => { if (!isLoggedIn()) { onAuth(); return } if (!active) { setMsg('开通会员后可阅读完整命书'); return } report() }}>
+      <BookOpen size={18}/>阅读完整命书
+    </button>
   </div>
 }
 
