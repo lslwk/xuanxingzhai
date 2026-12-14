@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, Crown, Printer, ScrollText, Trash2, X } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, Crown, Printer, ScrollText, Trash2, X } from 'lucide-react'
 import { cast, changes, forecast, hours, interpret, palaceName, starNames, stars, type Birth, type Chart } from './reading'
 import { $, isLoggedIn } from './api'
 
@@ -152,7 +152,7 @@ export function Details({chart, index, visit}: ChartProps & {index: number}) {
   </>
 }
 
-export function Membership({onStatus, report, onAuth}: {onStatus: (active: boolean) => void, report: () => void, onAuth: () => void}) {
+export function Membership({onStatus, onAuth}: {onStatus: (active: boolean) => void, onAuth: () => void}) {
   const [info, setInfo] = useState<any>(null)
   const [products, setProducts] = useState<any[]>([])
   const [busy, setBusy] = useState('')
@@ -213,10 +213,7 @@ export function Membership({onStatus, report, onAuth}: {onStatus: (active: boole
       ))}
     </div>
     {msg && <p className="muted">{msg}</p>}
-    <p className="muted">当前为测试支付通道（mock），不产生真实扣款。权益以服务端支付回调为准。</p>
-    <button className="btn solid" onClick={() => { if (!isLoggedIn()) { onAuth(); return } if (!active) { setMsg('开通会员后可阅读完整命书'); return } report() }}>
-      <BookOpen size={18}/>阅读完整命书
-    </button>
+    <p className="muted">当前为测试支付通道（mock），不产生真实扣款。权益以服务端支付回调为准。完整命书请在紫微排盘页阅读。</p>
   </div>
 }
 

@@ -206,7 +206,7 @@ function App() {
       {page === '星曜图鉴' && <Atlas chart={chart} visit={visit}/>}
       {page === '流年运势' && <Year chart={chart} visit={visit}/>}
       {page === '宫位详解' && <Details chart={chart} visit={visit} index={selected}/>}
-      {page === '会员中心' && <Membership onStatus={setMemberActive} report={() => setPage('完整命书')} onAuth={() => openAuth('会员中心')}/>}
+      {page === '会员中心' && <Membership onStatus={setMemberActive} onAuth={() => openAuth('会员中心')}/>}
       {page === '完整命书' && memberActive && <Report chart={chart} name={birth.name}/>}
       {page === '我的档案' && <ProfilesPage/>}
       {page === '登录注册' && <AuthPage onDone={() => { setNonce(n => n + 1); setPage(authReturn || '紫微排盘') }}/>}
