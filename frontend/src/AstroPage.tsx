@@ -7,7 +7,7 @@ type Profile = { id: string; display_name: string; birth_data: any }
 
 const SIGNS = ['白羊','金牛','双子','巨蟹','狮子','处女','天秤','天蝎','射手','摩羯','水瓶','双鱼']
 
-export function AstroPage({ upgrade }: { upgrade?: () => void } = {}) {
+export function AstroPage({ upgrade, openProfiles }: { upgrade?: () => void; openProfiles?: () => void } = {}) {
   const [profiles, setProfiles] = useState<Profile[]>([])
   const [pid, setPid] = useState('')
   const [house, setHouse] = useState('porphyry')
@@ -47,7 +47,9 @@ export function AstroPage({ upgrade }: { upgrade?: () => void } = {}) {
       <button className="btn solid" onClick={calc} disabled={!pid || busy}>
         <Globe size={16}/>{busy ? '排盘中…' : '开始排盘'}
       </button>
+      {openProfiles && <button className="btn outline" onClick={openProfiles} style={{ width: 'auto', padding: '0 14px' }}>新建档案</button>}
     </div>
+    {profiles.length === 0 && <p className="muted">还没有档案。点「新建档案」填写出生资料后即可排盘。</p>}
     {error && <p role="alert">{error}</p>}
     {r && <>
       <div className="three-keys">

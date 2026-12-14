@@ -9,12 +9,13 @@ import { AstroPage } from './AstroPage'
 import { TarotPage } from './TarotPage'
 import { AlmanacPage } from './AlmanacPage'
 import { GlossaryPage } from './GlossaryPage'
+import { ProfilesPage } from './ProfilesPage'
 import '@fontsource/ma-shan-zheng/400.css'
 import '@fontsource/noto-serif-sc/600.css'
 import './style.css'
 import './engine.css'
 
-const titles = ['紫微排盘', '流年运势', '星曜图鉴', '命盘档案', '填写生辰', '宫位详解', '会员中心', '完整命书', '排盘说明', '八字排盘', '占星排盘', '塔罗测算', '老黄历', '术语释义'] as const
+const titles = ['紫微排盘', '流年运势', '星曜图鉴', '命盘档案', '填写生辰', '宫位详解', '会员中心', '完整命书', '排盘说明', '八字排盘', '占星排盘', '塔罗测算', '老黄历', '术语释义', '我的档案'] as const
 type Page = typeof titles[number]
 const storageKey = 'xuanxing.charts.v1'
 const same = (a: Birth, b: Birth) => a.name === b.name && a.gender === b.gender && a.date === b.date &&
@@ -131,7 +132,7 @@ function App() {
     <header className="masthead">
       <div className="nav-inner">
         <button className="brand" onClick={() => {close(); window.scrollTo(0,0)}}><img src="/symbol.svg" alt=""/>玄星斋</button>
-        <nav>{(['紫微排盘','八字排盘','占星排盘','塔罗测算','老黄历','流年运势','会员中心'] as const).map(t => <button key={t} className={page===t ? 'current' : ''}
+        <nav>{(['紫微排盘','我的档案','八字排盘','占星排盘','塔罗测算','老黄历','流年运势','会员中心'] as const).map(t => <button key={t} className={page===t ? 'current' : ''}
           onClick={() => t === '紫微排盘' ? window.scrollTo(0,0) : setPage(t)}>{t}</button>)}</nav>
         <div className="access"><Sound/><button className="member" onClick={() => setPage('星曜图鉴')}>星曜</button><button className="member" onClick={() => setPage('术语释义')}>术语</button><button className="member" onClick={() => setPage('会员中心')}><Crown size={17}/>{trial ? '体验会员' : '会员中心'}</button></div>
       </div>
@@ -199,8 +200,9 @@ function App() {
       {page === '宫位详解' && <Details chart={chart} visit={visit} index={selected}/>}
       {page === '会员中心' && <Membership active={trial} trial={setTrial} report={() => setPage('完整命书')}/>}
       {page === '完整命书' && trial && <Report chart={chart} name={birth.name}/>}
-      {page === '八字排盘' && <BaziPage birth={birth} close={close} upgrade={() => setPage('会员中心')}/>}
-      {page === '占星排盘' && <AstroPage upgrade={() => setPage('会员中心')}/>}
+      {page === '我的档案' && <ProfilesPage/>}
+      {page === '八字排盘' && <BaziPage birth={birth} close={close} upgrade={() => setPage('会员中心')} openProfiles={() => setPage('我的档案')}/>}
+      {page === '占星排盘' && <AstroPage upgrade={() => setPage('会员中心')} openProfiles={() => setPage('我的档案')}/>}
       {page === '塔罗测算' && <TarotPage/>}
       {page === '老黄历' && <AlmanacPage/>}
       {page === '术语释义' && <GlossaryPage/>}

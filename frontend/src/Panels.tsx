@@ -1,6 +1,25 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowRight, BookOpen, Check, ChevronLeft, ChevronRight, Crown, Printer, ScrollText, Trash2, X } from 'lucide-react'
 import { cast, changes, forecast, hours, interpret, palaceName, starNames, stars, type Birth, type Chart } from './reading'
+import { $ } from './api'
+
+// 紫微生辰同步到后端档案，使八字/占星共用同一档案库
+async function syncToBackend(b: Birth) {
+  try {
+    const list: any[] = await $.get('/profiles')
+    const dup = list.some(p => p.display_name === b.name && p.birth_data?.birth_date === b.date)
+    if (dup) return
+    const m = (hours[b.hour] || '').match(/(\d{2}:\d{2})/)
+    await $.post('/profiles', {
+      display_name: b.name, gender: b.gender === '女' ? 'female' : 'male',
+      birth_data: {
+        birth_date: b.date, birth_time: m ? m[1] : null,
+        calendar_type: b.calendar === '农历' ? 'lunar' : 'gregorian',
+        birth_timezone: 'Asia/Shanghai', time_accuracy: m ? 'estimated' : 'unknown',
+      },
+    })
+  } catch { /* 同步失败不影响本地排盘 */ }
+}
 
 export function Modal({title, close, children}: {title: string, close: () => void, children: ReactNode}) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -31,7 +50,9 @@ export function BirthForm({birth, submit}: {birth: Birth, submit: (b: Birth) => 
     e.preventDefault()
     try {
       cast(draft)
-      submit({...draft, name: draft.name.trim() || '无名客'})
+      const final = {...draft, name: draft.name.trim() || '无名客'}
+      void syncToBackend(final)
+      submit(final)
     } catch (err) {
       setError(err instanceof Error ? err.message : '生辰有误，请重新填写。')
     }
