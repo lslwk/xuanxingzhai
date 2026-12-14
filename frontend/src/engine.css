@@ -916,3 +916,26 @@
 .shop-buy { display: flex; align-items: center; gap: 10px; }
 .shop-buy strong { color: var(--gold); font-size: 16px; }
 .shop-buy .btn { min-height: 32px; width: auto; padding: 0 14px; }
+
+/* === Pay Inline (内联开通) === */
+.pay-inline {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px dashed #c9a567aa;
+  border-radius: 10px;
+  background: rgba(230, 187, 101, .05);
+  text-align: left;
+}
+
+.pay-head { display: flex; align-items: center; gap: 6px; font: 600 14px var(--serif); color: var(--gold); letter-spacing: 1px; margin-bottom: 6px; }
+.pay-bal { font-size: 12px; color: var(--dim); margin-bottom: 8px; }
+.pay-bal b { color: var(--gold); }
+
+.pay-items { display: flex; flex-direction: column; gap: 6px; }
+.pay-item { display: flex; align-items: center; gap: 8px; }
+.pay-name { flex: 1; font-size: 13px; color: #ced7e3; }
+.pay-item strong { color: var(--gold); font-size: 14px; }
+.pay-item .btn { min-height: 30px; width: auto; padding: 0 12px; }
+
+.pay-msg { font-size: 12px; color: #94d4c8; margin: 8px 0 0; }
+.pay-note { font-size: 11px; color: #5a6880; margin: 8px 0 0; }

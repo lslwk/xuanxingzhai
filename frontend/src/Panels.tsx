@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowRight, ChevronLeft, ChevronRight, Crown, Printer, ScrollText, Trash2, X } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, Printer, ScrollText, Trash2, X } from 'lucide-react'
 import { cast, changes, forecast, hours, interpret, palaceName, starNames, stars, type Birth, type Chart } from './reading'
-import { $, isLoggedIn } from './api'
+import { $ } from './api'
 
 // 紫微生辰同步到后端档案，使八字/占星共用同一档案库
 async function syncToBackend(b: Birth) {
@@ -150,71 +150,6 @@ export function Details({chart, index, visit}: ChartProps & {index: number}) {
     <div className="choice">{info.relations.map(r =>
       <button key={r.index} onClick={() => visit(r.index)}>{palaceName(r.name)}</button>)}</div>
   </>
-}
-
-export function Membership({onStatus, onAuth}: {onStatus: (active: boolean) => void, onAuth: () => void}) {
-  const [info, setInfo] = useState<any>(null)
-  const [products, setProducts] = useState<any[]>([])
-  const [busy, setBusy] = useState('')
-  const [msg, setMsg] = useState('')
-
-  const load = async () => {
-    try {
-      const prods: any[] = await $.get('/commerce/products')
-      setProducts(prods)
-      if (isLoggedIn()) {
-        const m: any = await $.get('/commerce/membership')
-        setInfo(m)
-        onStatus(Boolean(m && m.tier && m.tier !== 'free'))
-      } else { setInfo(null); onStatus(false) }
-    } catch { /* 忽略 */ }
-  }
-  useEffect(() => { load() }, [])
-
-  const buy = async (p: any) => {
-    if (!isLoggedIn()) { onAuth(); return }
-    setBusy(p.code); setMsg('')
-    try {
-      const order: any = await $.post('/commerce/orders', { product_code: p.code, idempotency_key: `buy-${p.code}-${Date.now()}` })
-      const pay: any = await $.post('/commerce/payments', { order_id: order.id })
-      await $.post('/commerce/payments/mock/callback', { payment_no: pay.payment_no, status: 'succeeded' })
-      setMsg(`「${p.name}」开通成功`)
-      await load()
-    } catch (e: any) { setMsg(e?.message || '购买失败') }
-    finally { setBusy('') }
-  }
-
-  const mem = info
-  const active = Boolean(info && info.tier && info.tier !== 'free')
-  const ent = info?.entitlements || []
-  const bal = (t: string) => ent.filter((e: any) => e.type === t).reduce((s: number, e: any) => s + (e.change_type === 'grant' || e.change_type === 'refund' ? e.amount : e.change_type === 'consume' ? -e.amount : 0), 0)
-
-  return <div className="membership">
-    <Crown size={38} strokeWidth={1.2}/>
-    <h3>玄星斋 · 会员与权益</h3>
-    {isLoggedIn() ? (
-      active
-        ? <p>当前会员：<strong>{mem.tier === 'exclusive' ? '尊享' : '高级'}</strong>{mem.expires_at ? ` · 至 ${String(mem.expires_at).slice(0, 10)}` : ' · 长期'}</p>
-        : <p>当前为免费用户。开通会员后报告与 AI 对话不限次。</p>
-    ) : <p>登录后可查看权益与开通会员。</p>}
-    {isLoggedIn() && <div className="ent-balances">
-      <span>报告权益 <b>{active ? '不限' : bal('report_unlock')}</b></span>
-      <span>AI 次数 <b>{active ? '不限' : bal('ai_credits')}</b></span>
-    </div>}
-    <div className="shop-list">
-      {products.map(p => (
-        <div key={p.code} className="shop-item">
-          <div className="shop-info"><b>{p.name}</b><span>{p.description}</span></div>
-          <div className="shop-buy">
-            <strong>¥{p.prices?.[0]?.amount_cny ?? ''}</strong>
-            <button className="btn outline" disabled={busy === p.code} onClick={() => buy(p)}>{busy === p.code ? '开通中…' : '购买'}</button>
-          </div>
-        </div>
-      ))}
-    </div>
-    {msg && <p className="muted">{msg}</p>}
-    <p className="muted">当前为测试支付通道（mock），不产生真实扣款。权益以服务端支付回调为准。完整命书请在紫微排盘页阅读。</p>
-  </div>
 }
 
 export function Report({chart, name}: {chart: Chart, name: string}) {

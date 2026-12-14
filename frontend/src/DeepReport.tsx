@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { ScrollText, LockKeyhole } from 'lucide-react'
+import { ScrollText } from 'lucide-react'
 import { $ } from './api'
+import { PayInline } from './PayInline'
 
 const ENGINE_NAME: Record<string, string> = { bazi: '八字', ziwei: '紫微斗数', astrology: '西方占星', tarot: '塔罗' }
 
@@ -8,6 +9,7 @@ export function DeepReport({ engine, profileId, onAuth, nonce = 0 }: { engine: s
   const [state, setState] = useState<'loading' | 'ready' | 'error' | 'paywall' | 'auth'>('loading')
   const [report, setReport] = useState<any>(null)
   const [msg, setMsg] = useState('')
+  const [retry, setRetry] = useState(0)
 
   useEffect(() => {
     let alive = true
@@ -32,14 +34,12 @@ export function DeepReport({ engine, profileId, onAuth, nonce = 0 }: { engine: s
       }
     })()
     return () => { alive = false }
-  }, [engine, profileId, nonce])
+  }, [engine, profileId, nonce, retry])
 
   if (state === 'loading') return <div className="engine-page"><h3>{ENGINE_NAME[engine]} · 深度解读</h3><p className="muted">正在基于命盘事实生成逐条解读…</p></div>
-  if (state === 'auth') return <div className="engine-page"><h3>{ENGINE_NAME[engine]} · 深度解读</h3>
-    <div className="upgrade-hook"><LockKeyhole size={15}/><span>深度解读需注册后使用，游客档案会自动保留。</span>
-      {onAuth && <button className="btn outline" onClick={onAuth}>注册 / 登录</button>}</div></div>
-  if (state === 'paywall') return <div className="engine-page"><h3>{ENGINE_NAME[engine]} · 深度解读</h3>
-    <div className="upgrade-hook"><LockKeyhole size={15}/><span>{msg || '深度解读需要报告权益或会员。'}</span></div></div>
+  if (state === 'auth' || state === 'paywall') return <div className="engine-page"><h3>{ENGINE_NAME[engine]} · 深度解读</h3>
+    <p className="muted">{state === 'auth' ? '深度解读需注册后使用。' : (msg || '深度解读需要报告权益或会员。')}在下方直接开通即可继续。</p>
+    <PayInline engine={engine} onAuth={() => onAuth?.()} onUnlocked={() => setRetry(r => r + 1)}/></div>
   if (state === 'error') return <div className="engine-page"><h3>{ENGINE_NAME[engine]} · 深度解读</h3><p role="alert">{msg}</p></div>
 
   const cj = report?.content_json || {}
