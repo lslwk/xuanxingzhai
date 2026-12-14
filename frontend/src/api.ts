@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const TOKEN_KEY = 'zhiming_token'
+export const TOKEN_KEY = 'zhiming_token'
 export const api = axios.create({ baseURL: '/api/v1', timeout: 120000 })
 let guestPromise: Promise<void> | null = null
 

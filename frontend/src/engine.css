@@ -857,3 +857,45 @@
 .profile-info span { font-size: 12px; color: var(--dim); }
 .profile-item button { color: #9aaabd; }
 .profile-item button:hover { color: #ffac99; }
+
+/* === Deep Report (深度解读) === */
+.deep-report h3 { display: flex; align-items: center; gap: 8px; }
+
+.deep-topics { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+
+.deep-body {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(14, 31, 53, .4);
+}
+
+.deep-body h3 {
+  font: 600 18px var(--serif);
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin: 18px 0 10px;
+}
+
+.deep-body h3:first-child { margin-top: 0; }
+
+.deep-body h4 {
+  font: 600 15px var(--serif);
+  color: var(--light);
+  letter-spacing: 1px;
+  margin: 14px 0 6px;
+}
+
+.deep-body p {
+  font-size: 14px;
+  color: #ced7e3;
+  line-height: 1.95;
+  margin: 6px 0;
+}
+
+.deep-body .deep-li { padding-left: 14px; position: relative; }
+.deep-body .deep-li:before { content: "·"; position: absolute; left: 2px; color: var(--gold); }
+
+.agree { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: #9aaabd; margin: 10px 0; }
+.agree input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--gold); }
+.linklike { color: var(--gold); text-decoration: underline; font-size: 13px; margin-left: 6px; }

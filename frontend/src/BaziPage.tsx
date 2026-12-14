@@ -6,7 +6,7 @@ import type { Birth } from './reading'
 
 type Profile = { id: string; display_name: string; birth_data: any }
 
-export function BaziPage({ birth, close, upgrade, openProfiles }: { birth: Birth | null; close: () => void; upgrade?: () => void; openProfiles?: () => void }) {
+export function BaziPage({ birth, close, upgrade, openProfiles }: { birth: Birth | null; close: () => void; upgrade?: (engine: string, profileId: string) => void; openProfiles?: () => void }) {
   const [profiles, setProfiles] = useState<Profile[]>([])
   const [pid, setPid] = useState('')
   const [result, setResult] = useState<any>(null)
@@ -116,7 +116,7 @@ export function BaziPage({ birth, close, upgrade, openProfiles }: { birth: Birth
         <div className="upgrade-hook">
           <LockKeyhole size={15}/>
           <span>以上为命盘结构的生活化解读。具体到年份、月份的节点与化解建议，见深度报告。</span>
-          {upgrade && <button className="btn outline" onClick={upgrade}>解锁深度解读</button>}
+          {upgrade && <button className="btn outline" onClick={() => upgrade('bazi', pid)}>解锁深度解读</button>}
         </div>
       </div>
       <p className="muted">{r.rule_version && `规则版本 ${r.rule_version.replace(/^bazi-/i, '')}`} · 排盘由规则引擎执行，AI 不参与计算</p>

@@ -7,7 +7,7 @@ type Profile = { id: string; display_name: string; birth_data: any }
 
 const SIGNS = ['白羊','金牛','双子','巨蟹','狮子','处女','天秤','天蝎','射手','摩羯','水瓶','双鱼']
 
-export function AstroPage({ upgrade, openProfiles }: { upgrade?: () => void; openProfiles?: () => void } = {}) {
+export function AstroPage({ upgrade, openProfiles }: { upgrade?: (engine: string, profileId: string) => void; openProfiles?: () => void } = {}) {
   const [profiles, setProfiles] = useState<Profile[]>([])
   const [pid, setPid] = useState('')
   const [house, setHouse] = useState('porphyry')
@@ -100,7 +100,7 @@ export function AstroPage({ upgrade, openProfiles }: { upgrade?: () => void; ope
         <div className="upgrade-hook">
           <LockKeyhole size={15}/>
           <span>以上为星盘结构的生活化解读。行运触发、具体年份与关系合盘，见深度报告。</span>
-          {upgrade && <button className="btn outline" onClick={upgrade}>解锁深度解读</button>}
+          {upgrade && <button className="btn outline" onClick={() => upgrade('astrology', pid)}>解锁深度解读</button>}
         </div>
       </div>
     </>}

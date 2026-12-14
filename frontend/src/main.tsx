@@ -10,12 +10,15 @@ import { TarotPage } from './TarotPage'
 import { AlmanacPage } from './AlmanacPage'
 import { GlossaryPage } from './GlossaryPage'
 import { ProfilesPage } from './ProfilesPage'
+import { DeepReport } from './DeepReport'
+import { AuthPage } from './AuthPage'
+import { isLoggedIn, logout } from './api'
 import '@fontsource/ma-shan-zheng/400.css'
 import '@fontsource/noto-serif-sc/600.css'
 import './style.css'
 import './engine.css'
 
-const titles = ['紫微排盘', '流年运势', '星曜图鉴', '命盘档案', '填写生辰', '宫位详解', '会员中心', '完整命书', '排盘说明', '八字排盘', '占星排盘', '塔罗测算', '老黄历', '术语释义', '我的档案'] as const
+const titles = ['紫微排盘', '流年运势', '星曜图鉴', '命盘档案', '填写生辰', '宫位详解', '会员中心', '完整命书', '排盘说明', '八字排盘', '占星排盘', '塔罗测算', '老黄历', '术语释义', '我的档案', '深度报告', '登录注册'] as const
 type Page = typeof titles[number]
 const storageKey = 'xuanxing.charts.v1'
 const same = (a: Birth, b: Birth) => a.name === b.name && a.gender === b.gender && a.date === b.date &&
@@ -90,6 +93,11 @@ function App() {
   const [zoom, setZoom] = useState(false)
   const [trial, setTrial] = useState(false)
   const [toast, setToast] = useState('')
+  const [deep, setDeep] = useState<{ engine: string; profileId: string } | null>(null)
+  const [nonce, setNonce] = useState(0)
+  const [authReturn, setAuthReturn] = useState<Page | null>(null)
+  const openDeep = (engine: string, profileId: string) => { setDeep({ engine, profileId }); setPage('深度报告') }
+  const openAuth = (returnTo: Page) => { setAuthReturn(returnTo); setPage('登录注册') }
   const saved = records.some(b => same(b,birth))
   const p = chart.palaces[selected]
   const info = interpret(chart,selected)
@@ -134,7 +142,7 @@ function App() {
         <button className="brand" onClick={() => {close(); window.scrollTo(0,0)}}><img src="/symbol.svg" alt=""/>玄星斋</button>
         <nav>{(['紫微排盘','我的档案','八字排盘','占星排盘','塔罗测算','老黄历','流年运势','会员中心'] as const).map(t => <button key={t} className={page===t ? 'current' : ''}
           onClick={() => t === '紫微排盘' ? window.scrollTo(0,0) : setPage(t)}>{t}</button>)}</nav>
-        <div className="access"><Sound/><button className="member" onClick={() => setPage('星曜图鉴')}>星曜</button><button className="member" onClick={() => setPage('术语释义')}>术语</button><button className="member" onClick={() => setPage('会员中心')}><Crown size={17}/>{trial ? '体验会员' : '会员中心'}</button></div>
+        <div className="access"><Sound/><button className="member" onClick={() => setPage('星曜图鉴')}>星曜</button><button className="member" onClick={() => setPage('术语释义')}>术语</button><button className="member" onClick={() => setPage('会员中心')}><Crown size={17}/>{trial ? '体验会员' : '会员中心'}</button>{isLoggedIn() ? <button className="member" onClick={() => { logout(); window.location.reload() }}>退出</button> : <button className="member" onClick={() => openAuth('紫微排盘')}>登录</button>}</div>
       </div>
     </header>
     <main>
@@ -201,8 +209,10 @@ function App() {
       {page === '会员中心' && <Membership active={trial} trial={setTrial} report={() => setPage('完整命书')}/>}
       {page === '完整命书' && trial && <Report chart={chart} name={birth.name}/>}
       {page === '我的档案' && <ProfilesPage/>}
-      {page === '八字排盘' && <BaziPage birth={birth} close={close} upgrade={() => setPage('会员中心')} openProfiles={() => setPage('我的档案')}/>}
-      {page === '占星排盘' && <AstroPage upgrade={() => setPage('会员中心')} openProfiles={() => setPage('我的档案')}/>}
+      {page === '登录注册' && <AuthPage onDone={() => { setNonce(n => n + 1); setPage(authReturn || '紫微排盘') }}/>}
+      {page === '深度报告' && deep && <DeepReport engine={deep.engine} profileId={deep.profileId} nonce={nonce} onAuth={() => openAuth('深度报告')}/>}
+      {page === '八字排盘' && <BaziPage birth={birth} close={close} upgrade={openDeep} openProfiles={() => setPage('我的档案')}/>}
+      {page === '占星排盘' && <AstroPage upgrade={openDeep} openProfiles={() => setPage('我的档案')}/>}
       {page === '塔罗测算' && <TarotPage/>}
       {page === '老黄历' && <AlmanacPage/>}
       {page === '术语释义' && <GlossaryPage/>}
