@@ -1,0 +1,831 @@
+@import '@fontsource/ma-shan-zheng/400.css';
+@import '@fontsource/noto-serif-sc/600.css';
+
+/* === Engine Pages (八字/占星/塔罗/黄历/术语) === */
+.engine-page {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.engine-page h3 {
+  font: 600 22px var(--serif);
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin: 0 0 18px;
+}
+
+.engine-page h4 {
+  font: 600 18px var(--serif);
+  letter-spacing: 1px;
+  color: var(--gold);
+}
+
+.engine-page [role="alert"] {
+  color: #ffac99;
+  margin: 12px 0;
+}
+
+.engine-page .muted {
+  color: #a6b4c7;
+  font-size: 13px;
+  margin-top: 16px;
+}
+
+.engine-page .empty {
+  padding: 20px 0;
+  color: #a6b4c7;
+  text-align: center;
+}
+
+/* Form Row */
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 18px;
+}
+
+.form-row label {
+  min-width: 160px;
+  flex: 1;
+}
+
+.form-row label select,
+.form-row label input,
+.date-nav input {
+  margin-top: 6px;
+  width: 100%;
+  background: #101f32;
+  border: 1px solid #435369;
+  border-radius: 5px;
+  color: #e4eaf2;
+  font-size: 15px;
+  padding: 0 10px;
+  height: 42px;
+}
+
+.form-row .btn,
+.date-nav .btn { min-height: 42px; }
+
+/* Date Nav */
+.date-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.date-nav button {
+  font-size: 13px;
+  color: #d9bf8f;
+  gap: 4px;
+}
+
+.date-nav button:hover { color: var(--light); }
+
+/* Tag System */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font: 12px/1 var(--serif);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid #c9a567aa;
+  color: var(--gold);
+  background: #e6bb6510;
+  white-space: nowrap;
+  gap: 4px;
+}
+
+.tag-green {
+  border-color: #508e87aa;
+  color: #94d4c8;
+  background: #508e8718;
+}
+
+.tag-grey {
+  border-color: #5a6370aa;
+  color: #bcc9d8;
+  background: #5a637010;
+}
+
+/* Pillars Grid (八字) */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.pillar-card {
+  text-align: center;
+  padding: 14px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(14, 31, 53, 0.5);
+}
+
+.pillar-label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #a6b4c7;
+  margin-bottom: 8px;
+}
+
+.pillar-gz {
+  display: block;
+  font: 600 28px var(--serif);
+  color: var(--gold);
+  letter-spacing: 4px;
+}
+
+.pillar-meta {
+  display: block;
+  font-size: 12px;
+  color: #9aaabd;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+/* Conclusion Grid (八字) */
+.conclusion-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.conclusion-item {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(14, 31, 53, 0.4);
+}
+
+.conclusion-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--dim);
+  margin-bottom: 4px;
+}
+
+.conclusion-value {
+  display: block;
+  font: 600 17px var(--serif);
+  color: var(--gold);
+}
+
+.conclusion-basis {
+  display: block;
+  font-size: 12px;
+  color: #788da8;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+.conclusion-value:not(.gold) { color: #e4eaf2; }
+
+/* Element Bars (八字/占星) */
+.element-bars { margin-bottom: 18px; }
+
+.ebar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.ebar span:first-child {
+  width: 32px;
+  text-align: right;
+  color: var(--gold);
+}
+
+.ebar span:last-child {
+  width: 48px;
+  color: #9aaabd;
+  font-size: 12px;
+}
+
+.ebar-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.ebar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #c99752, #f1d293);
+}
+
+.dominant .ebar-fill { background: linear-gradient(90deg, #f5d590, #ffedba); }
+.dominant span:first-child { color: var(--light); }
+
+/* Shensha */
+.shensha-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.sanyuan {
+  font-size: 14px;
+  color: var(--dim);
+  margin-bottom: 14px;
+}
+
+/* Luck Cycle */
+.luck-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.luck-label {
+  font-size: 13px;
+  color: var(--dim);
+  letter-spacing: 2px;
+}
+
+.luck-badge {
+  font-size: 13px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: #e4eaf2;
+}
+
+/* Three Keys (占星) */
+.three-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 18px;
+  font-size: 16px;
+}
+
+.three-keys span { color: var(--dim); }
+
+.three-keys b {
+  color: var(--gold);
+  font: 600 17px var(--serif);
+  margin-left: 4px;
+}
+
+/* Planet Grid */
+.planet-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.planet-card {
+  text-align: center;
+  padding: 10px 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(14, 31, 53, 0.3);
+}
+
+.planet-name {
+  display: block;
+  font: 600 15px var(--serif);
+  color: var(--gold);
+}
+
+.planet-sign {
+  display: block;
+  font-size: 13px;
+  color: #e4eaf2;
+  margin: 4px 0;
+}
+
+.planet-house {
+  display: block;
+  font-size: 11px;
+  color: var(--dim);
+}
+
+/* Distribution */
+.dist-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.dist-title {
+  display: block;
+  font-size: 13px;
+  color: var(--dim);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+/* Aspects */
+.aspect-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.aspect-label {
+  font-size: 13px;
+  color: var(--dim);
+  letter-spacing: 2px;
+  margin-right: 8px;
+}
+
+.aspect-item {
+  font-size: 13px;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: #e4eaf2;
+}
+
+/* Tarot Cards */
+.tarot-badges {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tarot-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.tarot-card {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(14, 31, 53, 0.4);
+}
+
+.tarot-pos {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.tarot-pos-name {
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+.tarot-name {
+  font: 600 22px var(--serif);
+  color: var(--light);
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+
+.tarot-en {
+  font-size: 12px;
+  color: #788da8;
+  margin-bottom: 8px;
+}
+
+.tarot-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.tarot-meaning {
+  font-size: 14px;
+  color: #ced7e3;
+  line-height: 1.8;
+}
+
+.tarot-pos-meaning {
+  font-size: 13px;
+  color: #9aaabd;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+/* Almanac */
+.almanac-header {
+  margin-bottom: 18px;
+}
+
+.almanac-lunar {
+  font: 600 28px var(--serif);
+  color: var(--light);
+  letter-spacing: 4px;
+}
+
+.almanac-meta {
+  font-size: 14px;
+  color: var(--dim);
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.almanac-tags {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.yi-ji-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.yi-label, .ji-label {
+  display: block;
+  font: 600 16px var(--serif);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.yi-label { color: #94d4c8; }
+
+.ji-label { color: var(--dim); }
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.almanac-detail {
+  font-size: 13px;
+  color: #9aaabd;
+  line-height: 2;
+  margin-bottom: 18px;
+}
+
+.xiu-song {
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.8;
+  background: rgba(14, 31, 53, 0.3);
+}
+
+.xiu-song span {
+  display: block;
+  color: var(--gold);
+  margin-bottom: 4px;
+  letter-spacing: 2px;
+}
+
+/* Auspicious */
+.auspicious-results { margin-bottom: 18px; }
+
+.auspicious-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.auspicious-item {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.aus-date {
+  font-size: 14px;
+  color: var(--light);
+}
+
+.aus-meta {
+  font-size: 12px;
+  color: var(--dim);
+  margin: 4px 0;
+}
+
+.aus-tags {
+  display: flex;
+  gap: 4px;
+}
+
+/* Glossary */
+.glossary-controls {
+  margin-bottom: 18px;
+}
+
+.glossary-controls input {
+  width: 100%;
+  margin-bottom: 10px;
+  background: #101f32;
+  border: 1px solid #435369;
+  border-radius: 5px;
+  color: #e4eaf2;
+  font-size: 15px;
+  padding: 0 10px;
+  height: 42px;
+}
+
+.cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cat-tabs button {
+  font-size: 12px;
+  padding: 4px 10px;
+  border: 1px solid #435369;
+  border-radius: 4px;
+  color: #9aaabd;
+  background: #101f32;
+  letter-spacing: 1px;
+}
+
+.cat-tabs button.active,
+.cat-tabs button:hover {
+  color: var(--gold);
+  border-color: #bf9b5c;
+  background: #a77b382c;
+}
+
+.glossary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.glossary-card {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(14, 31, 53, 0.3);
+}
+
+.glossary-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.glossary-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 16px var(--serif);
+  color: var(--light);
+}
+
+.glossary-cat {
+  font-size: 11px;
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--dim);
+}
+
+.glossary-summary {
+  font-size: 13px;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.glossary-detail {
+  font-size: 13px;
+  color: #ced7e3;
+  line-height: 1.8;
+  margin-bottom: 6px;
+}
+
+.glossary-source {
+  font-size: 11px;
+  color: #5a6880;
+}
+
+@media (max-width: 620px) {
+  .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+  .conclusion-grid { grid-template-columns: 1fr; }
+  .planet-grid { grid-template-columns: repeat(3, 1fr); }
+  .tarot-cards { grid-template-columns: 1fr; }
+  .auspicious-grid { grid-template-columns: 1fr; }
+  .glossary-grid { grid-template-columns: 1fr; }
+  .dist-grid { grid-template-columns: 1fr; }
+}
+/* === Tarot Draw Animation === */
+.tarot-stage {
+  position: relative;
+  perspective: 1400px;
+  padding: 34px 10px 26px;
+  margin: 6px 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(38, 62, 96, .35), rgba(8, 17, 32, .6) 70%);
+  overflow: hidden;
+}
+
+.tarot-aura {
+  position: absolute; inset: -40%;
+  background: radial-gradient(circle at 50% 45%, rgba(240, 186, 89, .16), transparent 55%);
+  animation: auraPulse 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes auraPulse {
+  0%, 100% { opacity: .55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+.tarot-spark {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffe7a5;
+  box-shadow: 0 0 8px 2px rgba(255, 200, 100, .55);
+  opacity: 0;
+  animation: sparkFloat 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sparkFloat {
+  0% { opacity: 0; transform: translateY(6px) scale(.6); }
+  30% { opacity: .9; }
+  70% { opacity: .5; }
+  100% { opacity: 0; transform: translateY(-26px) scale(1.1); }
+}
+
+.shuffle-hint {
+  position: absolute; top: 10px; left: 0; right: 0;
+  text-align: center;
+  font: 600 15px var(--serif);
+  letter-spacing: 6px;
+  color: var(--gold);
+  animation: hintBlink 1.2s ease-in-out infinite;
+}
+
+@keyframes hintBlink { 0%,100%{opacity:.4} 50%{opacity:1} }
+
+.tarot-row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.flip-card {
+  width: 216px;
+  height: 356px;
+  perspective: 1100px;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .85s cubic-bezier(.25, .7, .3, 1);
+}
+
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+.phase-shuffle .flip-inner {
+  animation: shuffleWiggle 1.4s ease-in-out;
+  animation-delay: calc(var(--i) * 90ms);
+}
+
+@keyframes shuffleWiggle {
+  0% { transform: rotate(0) translateY(0) scale(1); }
+  20% { transform: rotate(-7deg) translateY(-12px) scale(1.03); }
+  45% { transform: rotate(6deg) translateY(6px) scale(.98); }
+  70% { transform: rotate(-4deg) translateY(-6px); }
+  100% { transform: rotate(0) translateY(0) scale(1); }
+}
+
+.flip-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.flip-back {
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid #c9a567aa;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(60, 90, 130, .5), rgba(10, 22, 40, .95) 75%),
+    repeating-linear-gradient(45deg, rgba(217, 182, 118, .06) 0 2px, transparent 2px 8px);
+  color: var(--gold);
+  box-shadow: inset 0 0 30px rgba(240, 186, 89, .12);
+}
+
+.back-art { width: 78%; height: auto; filter: drop-shadow(0 0 6px rgba(255, 200, 100, .4)); }
+
+.flip-front {
+  transform: rotateY(180deg);
+  border: 1px solid #c9a567aa;
+  background: linear-gradient(160deg, rgba(20, 38, 62, .96), rgba(9, 18, 34, .96));
+  padding: 14px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.phase-reveal .flip-card.flipped .flip-front,
+.phase-done .flip-card.flipped .flip-front {
+  animation: glowBurst 1s ease-out both;
+  animation-delay: calc(var(--i) * 260ms + 350ms);
+}
+
+@keyframes glowBurst {
+  0% { box-shadow: 0 0 0 0 rgba(255, 210, 120, 0); }
+  35% { box-shadow: 0 0 34px 6px rgba(255, 210, 120, .55); }
+  100% { box-shadow: 0 0 12px 2px rgba(255, 210, 120, .18); }
+}
+
+.flip-card.reversed .flip-front { border-color: #5a6370aa; }
+.flip-card.reversed .tarot-name { color: #bcc9d8; }
+
+.tarot-pos-meanings { margin: 4px 0 12px; font-size: 13px; color: #9aaabd; line-height: 1.9; }
+.tarot-pos-meanings b { color: var(--gold); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner, .phase-shuffle .flip-inner, .tarot-aura, .tarot-spark, .flip-front { animation: none !important; transition: none !important; }
+  .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+}
+
+@media (max-width: 620px) {
+  .flip-card { width: 168px; height: 300px; }
+}
+
+/* === Life Reading (生活化解读) === */
+.life-section { margin-top: 22px; }
+
+.life-section h4 {
+  font: 600 18px var(--serif);
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.life-block {
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border: 1px solid var(--line);
+  border-left: 3px solid #c9a567aa;
+  border-radius: 8px;
+  background: rgba(14, 31, 53, .35);
+}
+
+.life-title {
+  display: block;
+  font: 600 14px var(--serif);
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.life-block p {
+  font-size: 14px;
+  color: #ced7e3;
+  line-height: 1.95;
+  letter-spacing: .4px;
+}
+
+.upgrade-hook {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px dashed #c9a567aa;
+  border-radius: 8px;
+  background: rgba(230, 187, 101, .06);
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.upgrade-hook span { flex: 1; min-width: 200px; line-height: 1.7; }
+.upgrade-hook .btn { min-height: 36px; width: auto; padding: 0 16px; }

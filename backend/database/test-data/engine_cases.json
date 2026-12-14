@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "name": "1990-05-20 正午 上海",
+      "input": {"birth_date": "1990-05-20", "birth_time": "12:00", "birth_timezone": "Asia/Shanghai", "longitude": 121.47, "latitude": 31.23, "gender": "male"},
+      "expected": {"bazi_pillars": ["庚午", "辛巳", "乙酉", "壬午"], "sun_sign": "金牛"}
+    },
+    {
+      "name": "节气交界 2000-02-04 立春",
+      "input": {"birth_date": "2000-02-04", "birth_time": "21:00", "birth_timezone": "Asia/Shanghai", "longitude": 116.4, "latitude": 39.9, "gender": "female"},
+      "expected": {"note": "以 lunar-python 节气计算结果为准，重点验证同输入可复现"}
+    },
+    {
+      "name": "子时跨日 1985-06-15 23:30",
+      "input": {"birth_date": "1985-06-15", "birth_time": "23:30", "birth_timezone": "Asia/Shanghai", "longitude": 120.0, "latitude": 30.0, "gender": "male", "zi_day_rule": "zi_chu"},
+      "expected": {"note": "zi_chu 与 zi_zheng 应产生不同日柱，验证规则可配置"}
+    },
+    {
+      "name": "真太阳时修正 1995-11-08 乌鲁木齐",
+      "input": {"birth_date": "1995-11-08", "birth_time": "09:00", "birth_timezone": "Asia/Shanghai", "longitude": 87.6, "latitude": 43.8, "gender": "female", "true_solar_time": true},
+      "expected": {"note": "经度差约 -130 分钟，应触发前一日或前一时辰"}
+    },
+    {
+      "name": "缺失出生时刻",
+      "input": {"birth_date": "1978-03-12", "birth_time": null, "time_accuracy": "unknown", "birth_timezone": "Asia/Shanghai", "gender": "male"},
+      "expected": {"note": "校验必须提示时柱不可解读"}
+    },
+    {
+      "name": "夏令时历史数据 1986-05-04 北京",
+      "input": {"birth_date": "1986-05-04", "birth_time": "03:30", "birth_timezone": "Asia/Shanghai", "longitude": 116.4, "latitude": 39.9, "gender": "female"},
+      "expected": {"note": "中国 1986-1991 夏令时，时区数据需由 IANA tzdata 处理"}
+    }
+  ]
+}

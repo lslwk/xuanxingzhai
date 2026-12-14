@@ -1,0 +1,4 @@
+# 知命 ZHIMING AI — 后端开发依赖
+-r requirements.txt
+ruff==0.8.4
+black==24.10.0
