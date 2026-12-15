@@ -971,3 +971,7 @@
 .btn.danger { border-color: #8a3b3b; color: #ffac99; }
 .danger-confirm { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #ffac99; flex-wrap: wrap; }
 .account-actions .btn { min-height: 36px; }
+
+/* === Astro Wheel === */
+.astro-wheel { width: min(100%, 300px); margin: 0 auto 16px; display: block; }
+.profile-item button { padding: 4px; }

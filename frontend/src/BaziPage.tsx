@@ -105,6 +105,18 @@ export function BaziPage({ birth, close, upgrade, openProfiles }: { birth: Birth
           <span key={d.sequence} className="luck-badge">{d.gan_zhi} {d.start_year}</span>
         ))}
       </div>}
+      {r.luck_cycles?.liu_nian?.length > 0 && <div className="luck-row">
+        <span className="luck-label">流年</span>
+        {r.luck_cycles.liu_nian.slice(0, 6).map((d: any) => (
+          <span key={d.year} className="luck-badge">{d.year} {d.gan_zhi}</span>
+        ))}
+      </div>}
+      {r.luck_cycles?.liu_yue?.length > 0 && <div className="luck-row">
+        <span className="luck-label">流月</span>
+        {r.luck_cycles.liu_yue.map((m: any) => (
+          <span key={m.sequence} className="luck-badge">{m.gan_zhi}</span>
+        ))}
+      </div>}
       <div className="life-section">
         <h4>生活解读</h4>
         {buildBaziLife(r).map(b => (

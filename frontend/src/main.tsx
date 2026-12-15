@@ -223,7 +223,7 @@ function App() {
       {page === '深度报告' && deep && <DeepReport engine={deep.engine} profileId={deep.profileId} nonce={nonce} onAuth={() => openAuth('深度报告')}/>}
       {page === '八字排盘' && <BaziPage birth={birth} close={close} upgrade={openDeep} openProfiles={() => setPage('我的档案')}/>}
       {page === '占星排盘' && <AstroPage upgrade={openDeep} openProfiles={() => setPage('我的档案')}/>}
-      {page === '塔罗测算' && <TarotPage/>}
+      {page === '塔罗测算' && <TarotPage onUnlock={(pid) => openDeep('tarot', pid)} onProfiles={() => setPage('我的档案')}/>}
       {page === '老黄历' && <AlmanacPage/>}
       {page === '术语释义' && <GlossaryPage/>}
       {page === '排盘说明' && <>

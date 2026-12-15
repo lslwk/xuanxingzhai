@@ -58,6 +58,7 @@ export function AstroPage({ upgrade, openProfiles }: { upgrade?: (engine: string
         <span>上升 <b>{r.ascendant_sign}座</b></span>
         <span>中天 <b>{r.midheaven_sign}座</b></span>
       </div>
+      <AstroWheel result={r}/>
       <div className="planet-grid">
         {r.planets?.map((p: any) => (
           <div key={p.body} className="planet-card">
@@ -105,4 +106,44 @@ export function AstroPage({ upgrade, openProfiles }: { upgrade?: (engine: string
       </div>
     </>}
   </div>
+}
+
+const SIGN_LIST = ['白羊','金牛','双子','巨蟹','狮子','处女','天秤','天蝎','射手','摩羯','水瓶','双鱼']
+
+function AstroWheel({ result }: { result: any }) {
+  if (!result?.planets?.length) return null
+  const asc = Number(result.ascendant_longitude ?? result.houses?.[0]?.cusp_longitude ?? 0)
+  const pt = (lon: number, rad: number): [number, number] => {
+    const th = (180 - (lon - asc)) * Math.PI / 180
+    return [rad * Math.cos(th), rad * Math.sin(th)]
+  }
+  const R = 150
+  const signAt = (n: number) => SIGN_LIST[(Math.floor(((n % 360) + 360) % 360 / 30)) % 12]
+  return <svg viewBox="-170 -170 340 340" className="astro-wheel" role="img" aria-label="本命星盘">
+    <circle r={R} fill="none" stroke="#c9a56755"/>
+    <circle r={R - 18} fill="none" stroke="#c9a56733"/>
+    <circle r={70} fill="none" stroke="#c9a56722"/>
+    {Array.from({ length: 12 }, (_, i) => {
+      const [x, y] = pt(asc + i * 30, R)
+      const [x2, y2] = pt(asc + i * 30, 40)
+      return <line key={i} x1={x2} y1={y2} x2={x} y2={y} stroke="#c9a56733" strokeWidth=".8"/>
+    })}
+    {SIGN_LIST.map((s, i) => {
+      const [x, y] = pt(asc + i * 30 + 15, R - 9)
+      return <text key={s} x={x} y={y} fontSize="9" fill="#9aaabd" textAnchor="middle" dominantBaseline="middle">{s}</text>
+    })}
+    {(result.houses || []).map((h: any, i: number) => {
+      const [x, y] = pt(Number(h.cusp_longitude), R)
+      const [x2, y2] = pt(Number(h.cusp_longitude), R - 18)
+      return <line key={i} x1={x2} y1={y2} x2={x} y2={y} stroke="#c9a56788" strokeWidth="1.2"/>
+    })}
+    {(result.planets || []).map((p: any) => {
+      const [x, y] = pt(Number(p.longitude), 108)
+      return <g key={p.body}>
+        <circle cx={x} cy={y} r="2.6" fill="#f1d293"/>
+        <text x={x} y={y - 8} fontSize="9" fill="#f3dfae" textAnchor="middle">{p.name_cn}</text>
+        <text x={x} y={y + 12} fontSize="8" fill="#9aaabd" textAnchor="middle">{p.sign}</text>
+      </g>
+    })}
+  </svg>
 }

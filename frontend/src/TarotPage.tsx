@@ -16,9 +16,11 @@ const SPARKS = Array.from({ length: 14 }, (_, i) => ({
   left: (i * 61) % 100, top: (i * 37) % 100, delay: (i * 0.35) % 3, size: 2 + (i % 3),
 }))
 
-export function TarotPage() {
+export function TarotPage({ onUnlock, onProfiles }: { onUnlock?: (profileId: string) => void; onProfiles?: () => void } = {}) {
   const [spread, setSpread] = useState('three')
   const [question, setQuestion] = useState('')
+  const [profiles, setProfiles] = useState<{ id: string; display_name: string }[]>([])
+  const [pid, setPid] = useState('')
   const [draws, setDraws] = useState<any[]>([])
   const [spreadName, setSpreadName] = useState('')
   const [phase, setPhase] = useState<Phase>('idle')
@@ -26,13 +28,14 @@ export function TarotPage() {
   const [error, setError] = useState('')
   const timers = useRef<number[]>([])
 
+  useEffect(() => { $.get<any[]>('/profiles').then(l => { setProfiles(l); if (l.length) setPid(l[0].id) }).catch(() => {}) }, [])
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
   const draw = async () => {
     timers.current.forEach(clearTimeout); timers.current = []
     setBusy(true); setError(''); setPhase('idle'); setDraws([])
     try {
-      const res: any = await $.post('/calc/tarot', { spread_code: spread, question, topic: 'general' })
+      const res: any = await $.post('/calc/tarot', { spread_code: spread, question, topic: 'general', profile_id: pid || null })
       const d = res.result.draws || []
       setDraws(d); setSpreadName(res.result.spread?.name_cn || '')
       setPhase('shuffle')
@@ -49,6 +52,12 @@ export function TarotPage() {
   return <div className="engine-page">
     <h3>塔罗测算</h3>
     <div className="form-row">
+      <label>关联档案
+        <select value={pid} onChange={e => setPid(e.target.value)} disabled={animating}>
+          <option value="">不关联</option>
+          {profiles.map(p => <option key={p.id} value={p.id}>{p.display_name}</option>)}
+        </select>
+      </label>
       <label>牌阵
         <select value={spread} onChange={e => setSpread(e.target.value)} disabled={animating}>
           {spreads.map(s => <option key={s.code} value={s.code}>{s.name}（{s.count} 张）</option>)}
@@ -107,6 +116,12 @@ export function TarotPage() {
         <span className="tag">{spreadName}</span>
         <span className="tag tag-grey">服务端安全随机</span>
       </div>
+      {onUnlock && <div className="upgrade-hook">
+        <span>想看这次抽牌的完整解读？</span>
+        {pid
+          ? <button className="btn outline" onClick={() => onUnlock(pid)}>解锁深度解读</button>
+          : <button className="btn outline" onClick={() => onProfiles?.()}>先关联档案</button>}
+      </div>}
       {draws.some(d => d.position_meaning) && <div className="tarot-pos-meanings">
         {draws.filter(d => d.position_meaning).map(d => <p key={d.position_index}><b>{d.position_name || d.position}</b>：{d.position_meaning}</p>)}
       </div>}
