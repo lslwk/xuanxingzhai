@@ -939,3 +939,35 @@
 
 .pay-msg { font-size: 12px; color: #94d4c8; margin: 8px 0 0; }
 .pay-note { font-size: 11px; color: #5a6880; margin: 8px 0 0; }
+
+/* === Fortune === */
+.fortune-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+.fortune-head b { font: 600 18px var(--serif); color: var(--gold); }
+.fortune-head span { font-size: 13px; color: var(--dim); }
+
+/* === AI Chat === */
+.agent-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.agent-tabs button { font-size: 13px; padding: 6px 12px; border: 1px solid #435369; border-radius: 6px; color: #9aaabd; background: #101f32; }
+.agent-tabs button.active, .agent-tabs button:hover { color: var(--gold); border-color: #bf9b5c; background: #a77b382c; }
+.chat-box { border: 1px solid var(--line); border-radius: 10px; background: rgba(14,31,53,.35); padding: 12px; }
+.chat-log { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+.chat-msg { max-width: 82%; padding: 9px 13px; border-radius: 12px; font-size: 14px; line-height: 1.8; white-space: pre-wrap; }
+.chat-msg.assistant { align-self: flex-start; background: rgba(255,255,255,.05); color: #ced7e3; }
+.chat-msg.user { align-self: flex-end; background: rgba(240,186,89,.15); color: var(--goldlight, #f3dfae); }
+.chat-input { display: flex; gap: 8px; }
+.chat-input input { flex: 1; height: 40px; background: #101f32; border: 1px solid #435369; border-radius: 6px; color: #e4eaf2; padding: 0 12px; }
+.chat-input .btn { min-height: 40px; width: auto; padding: 0 16px; }
+
+/* === Account === */
+.order-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.order-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: rgba(14,31,53,.3); }
+.order-info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.order-info b { font: 600 14px var(--serif); color: var(--light); }
+.order-info span { font-size: 12px; color: var(--dim); }
+.order-right { display: flex; align-items: center; gap: 10px; }
+.order-right strong { color: var(--gold); }
+.account-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+.account-actions .btn { width: auto; padding: 0 16px; }
+.btn.danger { border-color: #8a3b3b; color: #ffac99; }
+.danger-confirm { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #ffac99; flex-wrap: wrap; }
+.account-actions .btn { min-height: 36px; }
