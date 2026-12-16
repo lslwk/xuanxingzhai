@@ -997,3 +997,10 @@
 .policy-section { margin-bottom: 14px; }
 .policy-section h4 { font: 600 15px var(--serif); color: var(--gold); letter-spacing: 1px; margin: 0 0 6px; }
 .policy-section p { font-size: 14px; line-height: 1.95; color: #ced7e3; }
+
+/* === Growth / 福利 === */
+.growth-card { padding: 14px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(14,31,53,.4); }
+.growth-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 14px; color: #ced7e3; }
+.growth-row b { color: var(--gold); }
+.growth-label { display: flex; align-items: center; gap: 6px; font: 600 15px var(--serif); color: var(--gold); letter-spacing: 1px; }
+.invite-code { font: 700 22px var(--serif); letter-spacing: 4px; color: var(--light); background: rgba(240,186,89,.1); border: 1px dashed #c9a567aa; border-radius: 8px; padding: 10px 16px; text-align: center; margin: 10px 0; }

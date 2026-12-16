@@ -24,6 +24,7 @@ from backend.api.routers import (
     content,
     divination,
     fortune,
+    growth,
     profiles,
     relationships,
     system,
@@ -123,4 +124,5 @@ app.include_router(commerce.router, prefix=prefix)
 app.include_router(relationships.router, prefix=prefix)
 app.include_router(fortune.router, prefix=prefix)
 app.include_router(divination.router, prefix=prefix)
+app.include_router(growth.router, prefix=prefix)
 app.include_router(admin.router, prefix=prefix)

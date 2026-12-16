@@ -27,6 +27,7 @@ class RegisterRequest(BaseModel):
     privacy_policy_version: str = "1.0"
     accept_privacy_policy: bool = False
     guest_token: str | None = None
+    invite_code: str | None = Field(default=None, max_length=16)
 
     @field_validator("accept_privacy_policy")
     @classmethod

@@ -22,6 +22,7 @@ from backend.core.security import (
     verify_password,
 )
 from backend.models import Consent, User, UserAuthIdentity, UserSetting
+from backend.api.routers.growth import apply_invite
 
 router = APIRouter(prefix="/auth", tags=["认证"])
 
@@ -124,6 +125,7 @@ def register(payload: RegisterRequest, db: Session = Depends(get_db)):
             granted_at=datetime.now(timezone.utc),
             source="web",
         ))
+    apply_invite(db, user, getattr(payload, "invite_code", None))
     db.commit()
 
     return TokenResponse(

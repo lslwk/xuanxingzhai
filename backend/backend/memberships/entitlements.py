@@ -110,3 +110,22 @@ def refund(
         idempotency_key=idempotency_key, note=note,
     ))
     return current + amount
+
+
+def grant(
+    db: Session,
+    user_id: uuid.UUID,
+    entitlement_type: str,
+    amount: int,
+    *,
+    idempotency_key: str | None = None,
+    note: str | None = None,
+) -> int:
+    """发放权益（签到/邀请/活动奖励）并返回发放后余额。"""
+    current = balance(db, user_id, entitlement_type)
+    db.add(EntitlementTransaction(
+        user_id=user_id, entitlement_type=entitlement_type, change_type="grant",
+        amount=amount, balance_after=current + amount,
+        idempotency_key=idempotency_key, note=note,
+    ))
+    return current + amount

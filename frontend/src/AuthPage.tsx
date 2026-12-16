@@ -5,6 +5,7 @@ export function AuthPage({ onDone }: { onDone: () => void }) {
   const [mode, setMode] = useState<'login' | 'register'>(isGuest() ? 'register' : 'login')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [inviteCode, setInviteCode] = useState('')
   const [agree, setAgree] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -17,6 +18,7 @@ export function AuthPage({ onDone }: { onDone: () => void }) {
       if (mode === 'register') {
         payload.accept_privacy_policy = agree
         payload.guest_token = localStorage.getItem(TOKEN_KEY)
+        if (inviteCode.trim()) payload.invite_code = inviteCode.trim()
       }
       const res = await api.post(`/auth/${mode}`, payload)
       save(res.data)
@@ -36,6 +38,7 @@ export function AuthPage({ onDone }: { onDone: () => void }) {
         <label>邮箱<input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" required/></label>
         <label>密码<input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="至少 8 位" minLength={8} required/></label>
       </div>
+      {mode === 'register' && <div className="form-row"><label>邀请码（选填）<input value={inviteCode} onChange={e => setInviteCode(e.target.value)} placeholder="好友的邀请码，双方得次数" maxLength={16}/></label></div>}
       {mode === 'register' && <label className="agree"><input type="checkbox" checked={agree} onChange={e => setAgree(e.target.checked)}/> 我已阅读并同意隐私政策，知悉出生资料仅用于授权的命理计算。</label>}
       {error && <p role="alert">{error}</p>}
       <button className="btn solid" type="submit" disabled={busy || (mode === 'register' && !agree)} style={{ width: 'auto', padding: '0 22px' }}>

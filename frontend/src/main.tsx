@@ -12,6 +12,7 @@ import { RelationshipsPage } from './RelationshipsPage'
 import { ReportsPage } from './ReportsPage'
 import { KaPage } from './KaPage'
 import { PolicyPage } from './PolicyPage'
+import { GrowthPage } from './GrowthPage'
 import { BaziPage } from './BaziPage'
 import { AstroPage } from './AstroPage'
 import { TarotPage } from './TarotPage'
@@ -26,7 +27,7 @@ import '@fontsource/noto-serif-sc/600.css'
 import './style.css'
 import './engine.css'
 
-const titles = ['紫微排盘', '流年运势', '星曜图鉴', '命盘档案', '填写生辰', '宫位详解', '完整命书', '排盘说明', '八字排盘', '占星排盘', '塔罗测算', '老黄历', '术语释义', '我的档案', '深度报告', '登录注册', '运势', '命理师', '我的账户', '合盘', '报告', '佛卡', '隐私政策', '用户协议', '免责声明'] as const
+const titles = ['紫微排盘', '流年运势', '星曜图鉴', '命盘档案', '填写生辰', '宫位详解', '完整命书', '排盘说明', '八字排盘', '占星排盘', '塔罗测算', '老黄历', '术语释义', '我的档案', '深度报告', '登录注册', '运势', '命理师', '我的账户', '合盘', '报告', '佛卡', '隐私政策', '用户协议', '免责声明', '福利'] as const
 type Page = typeof titles[number]
 const storageKey = 'xuanxing.charts.v1'
 const same = (a: Birth, b: Birth) => a.name === b.name && a.gender === b.gender && a.date === b.date &&
@@ -150,7 +151,7 @@ function App() {
         <button className="brand" onClick={() => {close(); window.scrollTo(0,0)}}><img src="/symbol.svg" alt=""/>玄星斋</button>
         <nav>{(['紫微排盘','八字排盘','占星排盘','塔罗测算','合盘','运势','命理师','报告'] as const).map(t => <button key={t} className={page===t ? 'current' : ''}
           onClick={() => t === '紫微排盘' ? window.scrollTo(0,0) : setPage(t)}>{t}</button>)}</nav>
-        <div className="access"><Sound/><button className="member" onClick={() => setPage('佛卡')}>佛卡</button><button className="member" onClick={() => setPage('我的档案')}>档案</button><button className="member" onClick={() => setPage('老黄历')}>黄历</button><button className="member" onClick={() => setPage('流年运势')}>流年</button><button className="member" onClick={() => setPage('星曜图鉴')}>星曜</button><button className="member" onClick={() => setPage('术语释义')}>术语</button>{isLoggedIn() ? <button className="member" onClick={() => setPage('我的账户')}>账户</button> : <button className="member" onClick={() => openAuth('紫微排盘')}>登录</button>}{isLoggedIn() && <button className="member" onClick={() => { logout(); window.location.reload() }}>退出</button>}</div>
+        <div className="access"><Sound/><button className="member" onClick={() => setPage('福利')}>福利</button><button className="member" onClick={() => setPage('佛卡')}>佛卡</button><button className="member" onClick={() => setPage('我的档案')}>档案</button><button className="member" onClick={() => setPage('老黄历')}>黄历</button><button className="member" onClick={() => setPage('流年运势')}>流年</button><button className="member" onClick={() => setPage('星曜图鉴')}>星曜</button><button className="member" onClick={() => setPage('术语释义')}>术语</button>{isLoggedIn() ? <button className="member" onClick={() => setPage('我的账户')}>账户</button> : <button className="member" onClick={() => openAuth('紫微排盘')}>登录</button>}{isLoggedIn() && <button className="member" onClick={() => { logout(); window.location.reload() }}>退出</button>}</div>
       </div>
     </header>
     <main>
@@ -221,6 +222,7 @@ function App() {
       {page === '我的账户' && <AccountPage onAuth={() => openAuth('我的账户')}/>}
       {page === '合盘' && <RelationshipsPage onProfiles={() => setPage('我的档案')}/>}
       {page === '佛卡' && <KaPage/>}
+      {page === '福利' && <GrowthPage onAuth={() => openAuth('福利')}/>}
       {page === '隐私政策' && <PolicyPage kind="privacy"/>}
       {page === '用户协议' && <PolicyPage kind="terms"/>}
       {page === '免责声明' && <PolicyPage kind="disclaimer"/>}

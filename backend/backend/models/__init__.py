@@ -51,6 +51,7 @@ from backend.models.tarot import (
     TarotSpread,
 )
 from backend.models.ziwei import ZiweiChart, ZiweiPalace, ZiweiStar
+from backend.models.growth import CheckIn, Invite, ReferralCode
 
 __all__ = [
     "Base",
@@ -116,4 +117,8 @@ __all__ = [
     "AuditLog",
     "SystemConfig",
     "EngineRuleVersion",
+    # growth
+    "CheckIn",
+    "ReferralCode",
+    "Invite",
 ]
