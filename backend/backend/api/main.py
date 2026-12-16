@@ -22,6 +22,7 @@ from backend.api.routers import (
     chat,
     commerce,
     content,
+    divination,
     fortune,
     profiles,
     relationships,
@@ -98,4 +99,5 @@ app.include_router(chat.router, prefix=prefix)
 app.include_router(commerce.router, prefix=prefix)
 app.include_router(relationships.router, prefix=prefix)
 app.include_router(fortune.router, prefix=prefix)
+app.include_router(divination.router, prefix=prefix)
 app.include_router(admin.router, prefix=prefix)

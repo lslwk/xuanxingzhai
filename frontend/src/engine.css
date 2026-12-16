@@ -975,3 +975,19 @@
 /* === Astro Wheel === */
 .astro-wheel { width: min(100%, 300px); margin: 0 auto 16px; display: block; }
 .profile-item button { padding: 4px; }
+
+/* === 佛卡 / 每日灵签 === */
+.ka-stage { display: flex; justify-content: center; perspective: 1200px; padding: 20px 0; }
+.ka-card { width: 260px; height: 420px; }
+.ka-front { padding: 18px; display: flex; flex-direction: column; }
+.ka-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.ka-no { font-size: 12px; color: var(--dim); letter-spacing: 2px; }
+.ka-title { font: 600 26px var(--serif); color: var(--gold); letter-spacing: 4px; text-align: center; margin: 6px 0 12px; }
+.ka-poem { display: flex; flex-direction: column; gap: 6px; text-align: center; margin-bottom: 12px; }
+.ka-poem span { font: 600 15px/1.7 var(--serif); color: var(--light); letter-spacing: 2px; }
+.ka-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent); margin: 8px 0 12px; }
+.ka-reading { font-size: 13px; line-height: 1.95; color: #ced7e3; flex: 1; }
+.ka-meta { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--dim); border-top: 1px solid var(--line); padding-top: 8px; }
+.ka-actions { display: flex; align-items: center; gap: 14px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+.ka-actions .btn { width: auto; padding: 0 20px; min-height: 40px; }
+@media (max-width: 620px) { .ka-card { width: 220px; height: 380px; } }
