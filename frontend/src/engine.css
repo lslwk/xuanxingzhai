@@ -991,3 +991,9 @@
 .ka-actions { display: flex; align-items: center; gap: 14px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
 .ka-actions .btn { width: auto; padding: 0 20px; min-height: 40px; }
 @media (max-width: 620px) { .ka-card { width: 220px; height: 380px; } }
+
+/* === Policy === */
+.policy-page { max-width: 680px; }
+.policy-section { margin-bottom: 14px; }
+.policy-section h4 { font: 600 15px var(--serif); color: var(--gold); letter-spacing: 1px; margin: 0 0 6px; }
+.policy-section p { font-size: 14px; line-height: 1.95; color: #ced7e3; }

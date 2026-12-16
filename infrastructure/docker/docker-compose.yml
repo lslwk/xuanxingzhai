@@ -1,0 +1,61 @@
+# 玄星斋生产编排：PostgreSQL + 紫微 sidecar + API + Web(nginx)
+# 用法：在仓库根目录执行
+#   cp infrastructure/docker/.env.example infrastructure/docker/.env  # 填密钥
+#   docker compose -f infrastructure/docker/docker-compose.yml up -d --build
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: xuanxingzhai
+      POSTGRES_USER: xuanxing
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-xuanxing_dev}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U xuanxing"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+  ziwei:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.ziwei
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.api
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+psycopg://xuanxing:${POSTGRES_PASSWORD:-xuanxing_dev}@postgres:5432/xuanxingzhai
+      JWT_SECRET: ${JWT_SECRET:?请在 .env 设置 JWT_SECRET}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?请在 .env 设置 ENCRYPTION_KEY}
+      BLIND_INDEX_KEY: ${BLIND_INDEX_KEY:-change-me}
+      ZIWEI_SIDECAR_URL: http://ziwei:8791
+      AI_PROVIDER: ${AI_PROVIDER:-rules}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-gpt-4o-mini}
+      PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-mock}
+      RATE_LIMIT_PER_MIN: ${RATE_LIMIT_PER_MIN:-120}
+      CORS_ORIGINS: '["https://your-domain.example"]'
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ziwei:
+        condition: service_started
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.web
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  pgdata:

@@ -45,6 +45,10 @@ class Settings(BaseSettings):
     # ---- CORS ----
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:5174"]
 
+    # ---- 限流 ----
+    # 每个 IP 每分钟最大请求数；0 表示关闭（本地开发默认关闭）。生产建议 120 左右。
+    rate_limit_per_min: int = 0
+
     # ---- 命理引擎 ----
     # 紫微斗数使用 iztro（MIT）作为规则内核，通过 Node sidecar 调用
     ziwei_sidecar_url: str = "http://127.0.0.1:8791"

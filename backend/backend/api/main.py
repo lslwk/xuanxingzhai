@@ -56,6 +56,29 @@ app.add_middleware(
 )
 
 
+# 简单内存滑窗限流：每 IP 每分钟 N 次（N=0 关闭）。单进程有效；多 worker 需换 Redis。
+if settings.rate_limit_per_min > 0:
+    import time as _time
+    from collections import defaultdict, deque
+
+    _hits: dict[str, deque] = defaultdict(deque)
+    _LIMIT = settings.rate_limit_per_min
+    _SKIP = {"127.0.0.1", "::1", "testclient", "localhost"}
+
+    @app.middleware("http")
+    async def _rate_limit(request: Request, call_next):
+        ip = (request.client.host if request.client else "") or ""
+        if settings.rate_limit_per_min > 0 and ip not in _SKIP and request.url.path.startswith(settings.api_prefix):
+            now = _time.time()
+            q = _hits[ip]
+            while q and q[0] <= now - 60:
+                q.popleft()
+            if len(q) >= _LIMIT:
+                return JSONResponse(status_code=429, content={"code": 429, "message": "请求过于频繁，请稍后再试"})
+            q.append(now)
+        return await call_next(request)
+
+
 @app.exception_handler(HTTPException)
 async def http_exception_handler(_request: Request, exc: HTTPException):
     detail = exc.detail

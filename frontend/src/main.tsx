@@ -11,6 +11,7 @@ import { AccountPage } from './AccountPage'
 import { RelationshipsPage } from './RelationshipsPage'
 import { ReportsPage } from './ReportsPage'
 import { KaPage } from './KaPage'
+import { PolicyPage } from './PolicyPage'
 import { BaziPage } from './BaziPage'
 import { AstroPage } from './AstroPage'
 import { TarotPage } from './TarotPage'
@@ -25,7 +26,7 @@ import '@fontsource/noto-serif-sc/600.css'
 import './style.css'
 import './engine.css'
 
-const titles = ['紫微排盘', '流年运势', '星曜图鉴', '命盘档案', '填写生辰', '宫位详解', '完整命书', '排盘说明', '八字排盘', '占星排盘', '塔罗测算', '老黄历', '术语释义', '我的档案', '深度报告', '登录注册', '运势', '命理师', '我的账户', '合盘', '报告', '佛卡'] as const
+const titles = ['紫微排盘', '流年运势', '星曜图鉴', '命盘档案', '填写生辰', '宫位详解', '完整命书', '排盘说明', '八字排盘', '占星排盘', '塔罗测算', '老黄历', '术语释义', '我的档案', '深度报告', '登录注册', '运势', '命理师', '我的账户', '合盘', '报告', '佛卡', '隐私政策', '用户协议', '免责声明'] as const
 type Page = typeof titles[number]
 const storageKey = 'xuanxing.charts.v1'
 const same = (a: Birth, b: Birth) => a.name === b.name && a.gender === b.gender && a.date === b.date &&
@@ -205,7 +206,7 @@ function App() {
         </section>
       </div>
     </main>
-    <footer>传统文化体验 · 仅供娱乐 <button onClick={() => setPage('排盘说明')}>排盘说明</button></footer>
+    <footer>传统文化体验 · 仅供娱乐 <button onClick={() => setPage('排盘说明')}>排盘说明</button> <button onClick={() => setPage('隐私政策')}>隐私政策</button> <button onClick={() => setPage('用户协议')}>用户协议</button> <button onClick={() => setPage('免责声明')}>免责声明</button></footer>
     {toast && <div role="status">{toast}</div>}
     {page !== '紫微排盘' && <Modal key={page} title={page} close={close}>
       {page === '填写生辰' && <BirthForm birth={isDemo ? {...birth,name:''} : birth} submit={submit}/>}
@@ -220,6 +221,9 @@ function App() {
       {page === '我的账户' && <AccountPage onAuth={() => openAuth('我的账户')}/>}
       {page === '合盘' && <RelationshipsPage onProfiles={() => setPage('我的档案')}/>}
       {page === '佛卡' && <KaPage/>}
+      {page === '隐私政策' && <PolicyPage kind="privacy"/>}
+      {page === '用户协议' && <PolicyPage kind="terms"/>}
+      {page === '免责声明' && <PolicyPage kind="disclaimer"/>}
       {page === '报告' && <ReportsPage onAuth={() => openAuth('报告')}/>}
       {page === '登录注册' && <AuthPage onDone={() => { setNonce(n => n + 1); setPage(authReturn || '紫微排盘') }}/>}
       {page === '深度报告' && deep && <DeepReport engine={deep.engine} profileId={deep.profileId} nonce={nonce} onAuth={() => openAuth('深度报告')}/>}

@@ -1,0 +1,11 @@
+# 紫微 iztro sidecar（生产）
+# 构建上下文：仓库根目录
+FROM node:22-slim
+
+WORKDIR /app
+COPY backend/backend/engines/ziwei/package*.json ./
+RUN (npm ci --omit=dev || npm install --omit=dev)
+COPY backend/backend/engines/ziwei/sidecar.js ./
+
+EXPOSE 8791
+CMD ["node", "sidecar.js"]
